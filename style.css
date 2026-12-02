@@ -1,0 +1,295 @@
+/* ===== style.css : shared styles for every page ===== */
+
+/* 1. CSS variables (change colours here once) */
+:root {
+  --primary: #2563eb;
+  --dark: #1e293b;
+  --bg: #f1f5f9;
+  --white: #ffffff;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. Reset + base */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+body { 
+  font-family: Arial, sans-serif; 
+  background: var(--bg); 
+  color: var(--dark); 
+  line-height: 1.5; }
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+/* 3. Layout: sidebar (left) + main content (right) using Flexbox */
+.layout { 
+  display: flex; 
+  min-height: 100vh; 
+}
+.sidebar { 
+  width: 220px; 
+  background: var(--dark); 
+  padding: 20px 0; 
+  flex-shrink: 0; 
+}
+.logo { 
+  color: #fff; 
+  padding: 0 20px 20px; 
+  font-size: 20px; 
+}
+.sidebar nav a { 
+  display: block; 
+  color: #cbd5e1; 
+  padding: 12px 20px; 
+  transition: 0.2s; 
+}
+.sidebar nav a:hover, .sidebar nav a.active { 
+  background: var(--primary); 
+  color: #fff; 
+}
+.main-content { 
+  flex: 1; 
+  padding: 24px; 
+  min-width: 0; 
+}
+.topbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 24px; 
+}
+.topbar h1 { 
+  font-size: 24px; 
+}
+.user { 
+  background: var(--white); 
+  padding: 6px 14px; 
+  border-radius: 20px; 
+  box-shadow: var(--shadow); 
+}
+section { 
+  margin-bottom: 28px; 
+}
+section h2 { 
+  font-size: 18px; 
+  margin-bottom: 12px; 
+}
+footer { 
+  text-align: center; 
+  color: var(--muted); 
+  font-size: 13px; 
+  padding-top: 10px; 
+}
+
+/* 4. Dashboard stat cards (CSS Grid) */
+.dashboard-stats { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); 
+  gap: 16px; 
+}
+.stat-card { 
+  background: var(--white); 
+  padding: 18px; 
+  border-radius: var(--radius); 
+  box-shadow: var(--shadow); 
+  border-left: 4px solid var(--primary); 
+  transition: 0.2s; 
+}
+.stat-card:hover { 
+  transform: translateY(-4px); 
+}
+.stat-card h3 { 
+  font-size: 13px; 
+  color: var(--muted); 
+  font-weight: normal; 
+}
+.stat-card p { 
+  font-size: 26px; 
+  font-weight: bold; 
+}
+
+/* 5. Property cards */
+.property-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+  gap: 20px; 
+}
+.property-card { 
+  background: var(--white); 
+  border-radius: var(--radius); 
+  box-shadow: var(--shadow); 
+  overflow: hidden; transition: 0.2s; 
+}
+.property-card:hover { 
+  transform: translateY(-4px); 
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); 
+}
+.property-card img { 
+  width: 100%; 
+  height: 170px; 
+  object-fit: cover; 
+  display: block; 
+  background: linear-gradient(135deg, #93c5fd, #c7d2fe); 
+}
+.card-body { 
+  padding: 14px; 
+}
+.card-body h3 { 
+  margin: 8px 0 2px; 
+}
+.muted { 
+  color: var(--muted); 
+  font-size: 14px; 
+}
+.price { 
+  color: var(--primary); 
+  font-weight: bold; 
+  font-size: 18px; 
+  margin: 6px 0; 
+}
+
+/* 6. Buttons (visual only) */
+.btn { 
+  display: inline-block; 
+  background: var(--primary); 
+  color: #fff; 
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 14px; 
+  margin-top: 8px; 
+  transition: 0.2s; 
+}
+.btn:hover { 
+  background: #1d4ed8; 
+}
+.btn.danger { 
+  background: #dc2626; 
+}
+.btn.danger:hover { 
+  background: #b91c1c; 
+}
+.btn.sm { 
+  padding: 4px 10px; 
+  font-size: 12px; 
+  margin: 0 2px; 
+}
+
+/* 7. Search + filter bar */
+.toolbar { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 10px; 
+  background: var(--white); 
+  padding: 14px; 
+  border-radius: var(--radius); 
+  box-shadow: var(--shadow); 
+  margin-bottom: 20px; 
+}
+.toolbar input, .toolbar select { 
+  padding: 9px 12px; 
+  border: 1px solid var(--border); 
+  border-radius: 6px; 
+  font-size: 14px; 
+}
+.toolbar input { 
+  flex: 1; 
+  min-width: 180px; 
+}
+.toolbar .btn { 
+  margin-top: 0; 
+}
+
+/* 8. Tables (scroll sideways on small screens) */
+.table-wrap { 
+  background: var(--white); 
+  border-radius: var(--radius); 
+  box-shadow: var(--shadow); 
+  overflow-x: auto; 
+}
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  font-size: 14px; 
+}
+th, td { 
+  padding: 12px 14px; 
+  text-align: left; 
+  border-bottom: 1px solid var(--border); 
+  white-space: nowrap; 
+}
+th { 
+  background: #f8fafc; 
+  color: var(--muted); 
+  font-size: 12px; 
+  text-transform: uppercase; 
+}
+tbody tr:hover td { 
+  background: #f8fafc; 
+}
+
+/* 9. Status badges (colour groups) */
+.badge { 
+  display: inline-block; 
+  padding: 3px 10px; 
+  border-radius: 20px; 
+  font-size: 12px; 
+  font-weight: bold; 
+}
+.available, .completed, .published { 
+  background: #dcfce7; 
+  color: #166534; 
+}
+.sold, .cancelled { 
+  background: #fee2e2; 
+  color: #991b1b; 
+}
+.rented, .contacted, .scheduled { 
+  background: #dbeafe; 
+  color: #1e40af; 
+}
+.negotiation, .progress, .pending { 
+  background: #fef3c7; 
+  color: #92400e; 
+}
+.new { 
+  background: #ede9fe; 
+  color: #5b21b6; 
+}
+.closed { 
+  background: #e2e8f0; 
+  color: #334155; 
+}
+
+/* 10. Responsive: sidebar becomes a top bar on small screens */
+@media (max-width: 800px) {
+  .layout { 
+    flex-direction: column; 
+  }
+  .sidebar { 
+    width: 100%; 
+    padding: 10px 0; 
+  }
+  .logo { 
+    padding-bottom: 10px; 
+  }
+  .sidebar nav { 
+    display: flex; 
+    overflow-x: auto; 
+  }
+  .sidebar nav a { 
+    white-space: nowrap; 
+    padding: 10px 16px; 
+  }
+  .main-content { 
+    padding: 16px; 
+  }
+}

@@ -1,0 +1,15 @@
+/* listings.css : extra styles for the Listings page */
+.state-summary { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-bottom: 16px; 
+}
+.state-summary .badge { 
+    padding: 6px 14px; 
+    font-size: 13px; 
+}
+.listing-price { 
+    font-weight: bold; 
+    color: var(--primary); 
+}

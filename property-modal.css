@@ -1,0 +1,394 @@
+/* ===== property-modal.css : Styling for Property Details Modal ===== */
+
+.property-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(5px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.property-modal-backdrop.active {
+  display: flex;
+  opacity: 1;
+}
+
+.property-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s ease;
+  animation: modalEnter 0.3s forwards ease-out;
+}
+
+@keyframes modalEnter {
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.property-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #334155;
+  z-index: 10;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.property-modal-close:hover {
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* Modal Hero Image & Gallery */
+.modal-gallery {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: #e2e8f0;
+  overflow: hidden;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.modal-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-badge-container {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.modal-badge-container .badge {
+  font-size: 13px;
+  padding: 6px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Modal Body */
+.modal-body {
+  padding: 24px 28px;
+}
+
+.modal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title-area h2 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.modal-location {
+  color: #64748b;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.modal-price-area {
+  text-align: right;
+}
+
+.modal-price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.modal-emi-note {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Specs Overview Strip */
+.modal-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.spec-chip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.spec-chip-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.spec-chip-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Section headings */
+.modal-section-title {
+  font-size: 18px;
+  color: #1e293b;
+  margin: 20px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-about-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 20px;
+  background: #fdfefe;
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 4px solid #2563eb;
+}
+
+/* Amenities Grid */
+.modal-amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.amenity-item span.icon {
+  font-size: 18px;
+}
+
+/* Agent Information Card */
+.modal-agent-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.agent-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.agent-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.agent-info h4 {
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.agent-info p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.agent-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.agent-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #2563eb;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.agent-btn.primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.agent-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.agent-btn.outline {
+  background: #fff;
+  color: #2563eb;
+}
+
+.agent-btn.outline:hover {
+  background: #eff6ff;
+}
+
+/* Modal Bottom Actions */
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.modal-footer-actions .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  margin-top: 0;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Toast notification */
+.eh-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1e293b;
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 100000;
+  font-size: 14px;
+  animation: toastSlideUp 0.3s ease;
+  border-left: 5px solid #22c55e;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-gallery {
+    height: 220px;
+  }
+  .modal-body {
+    padding: 18px 16px;
+  }
+  .modal-header-row {
+    flex-direction: column;
+  }
+  .modal-price-area {
+    text-align: left;
+  }
+  .modal-specs-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .modal-agent-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .agent-actions {
+    width: 100%;
+  }
+  .agent-actions .agent-btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}

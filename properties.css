@@ -1,0 +1,15 @@
+/* properties.css : extra styles for the Properties page */
+.specs { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    list-style: none; 
+    font-size: 13px; 
+    margin: 8px 0; 
+}
+.specs li { 
+    background: #f1f5f9; 
+    color: var(--muted); 
+    padding: 3px 8px; 
+    border-radius: 4px; 
+}

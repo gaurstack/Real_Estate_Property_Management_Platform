@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstateHub | Premium Real Estate &amp; Property Management Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/property-modal.css">
+</head>
+<body class="landing-page">
+
+  <!-- Sticky Top Navigation -->
+  <nav class="landing-nav">
+    <div class="landing-nav-container">
+      <a href="index.html" class="landing-brand">
+        <span>🏠</span>
+        <span>Estate<span class="highlight">Hub</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li><a href="#features">Why Choose Us</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="html/index.html">Dashboard</a></li>
+      </ul>
+
+      <!-- Auth Action Buttons (Dynamically synced by auth.js) -->
+      <div class="nav-auth-buttons" id="landingNavAuth">
+        <a href="html/login.html" class="nav-btn nav-btn-outline">Log In</a>
+        <a href="html/register.html" class="nav-btn nav-btn-primary">Sign Up Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="hero">
+    <div class="hero-overlay-graphic"></div>
+    <div class="hero-container">
+      <div class="hero-tag">
+        <span>✨</span> Verified Luxury Homes &amp; Commercial Spaces
+      </div>
+      <h1 class="hero-title">
+        Find Your Dream <span class="text-gradient">Property Sanctuary</span> With EstateHub
+      </h1>
+      <p class="hero-subtitle">
+        Explore hand-curated villas, modern high-rise apartments, and prime commercial spaces with transparent pricing and verified real estate consultants.
+      </p>
+
+      <!-- Quick Search & Filter Card -->
+      <div class="hero-search-card">
+        <div class="search-type-tabs">
+          <button type="button" class="search-tab-btn active">All Properties</button>
+          <button type="button" class="search-tab-btn">Buy Property</button>
+          <button type="button" class="search-tab-btn">Rent / Lease</button>
+          <button type="button" class="search-tab-btn">Commercial</button>
+        </div>
+
+        <form class="search-form-grid" id="landingSearchForm" onsubmit="event.preventDefault(); document.getElementById('properties').scrollIntoView({behavior:'smooth'});">
+          <div class="search-field">
+            <label for="searchLocation">Location / City</label>
+            <select id="searchLocation">
+              <option value="">All Cities (India)</option>
+              <option value="Gurugram">Gurugram (NCR)</option>
+              <option value="Noida">Noida (NCR)</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Pune">Pune</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Agra">Agra</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="searchType">Property Type</label>
+            <select id="searchType">
+              <option value="">All Types</option>
+              <option value="Villa">Luxury Villa</option>
+              <option value="Apartment">Modern Apartment</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="House">Family House</option>
+              <option value="Commercial">Commercial Office</option>
+              <option value="Plot">Residential Plot</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="searchBudget">Budget Range</label>
+            <select id="searchBudget">
+              <option value="">Any Budget</option>
+              <option value="50L">Under ₹50 Lakh</option>
+              <option value="1Cr">₹50 Lakh - ₹1.5 Cr</option>
+              <option value="3Cr">₹1.5 Cr - ₹3 Cr</option>
+              <option value="5Cr">₹3 Cr - ₹5 Cr</option>
+              <option value="above">Above ₹5 Cr</option>
+            </select>
+          </div>
+
+          <button type="submit" class="search-submit-btn">
+            <span>🔍</span> Find Properties
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Statistics Ribbon -->
+  <section class="stats-ribbon">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>1,500+</h3>
+        <p>Verified Properties Listed</p>
+      </div>
+      <div class="stat-item">
+        <h3>450+</h3>
+        <p>Certified Local Agents</p>
+      </div>
+      <div class="stat-item">
+        <h3>18,200+</h3>
+        <p>Happy Families &amp; Businesses</p>
+      </div>
+      <div class="stat-item">
+        <h3>99.4%</h3>
+        <p>Client Satisfaction Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Section with View Property Click functionality -->
+  <section class="landing-section" id="properties">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Curated Collections</span>
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-subtitle">
+          Click on <strong>View Property</strong> on any listing to inspect comprehensive details, architectural specifications, amenities, and agent contacts.
+        </p>
+      </div>
+
+      <!-- Property Category Filter Buttons -->
+      <div class="properties-filter-bar" id="propertyFilterTabs">
+        <button type="button" class="prop-filter-btn active" data-filter="all">All Properties</button>
+        <button type="button" class="prop-filter-btn" data-filter="Villa">Villas</button>
+        <button type="button" class="prop-filter-btn" data-filter="Apartment">Apartments</button>
+        <button type="button" class="prop-filter-btn" data-filter="Penthouse">Penthouses</button>
+        <button type="button" class="prop-filter-btn" data-filter="House">Houses</button>
+        <button type="button" class="prop-filter-btn" data-filter="Commercial">Commercial</button>
+        <button type="button" class="prop-filter-btn" data-filter="Plot">Plots</button>
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="landing-properties-grid" id="landingPropertiesContainer">
+        
+        <!-- Property 1: Luxury Villa -->
+        <article class="landing-prop-card" data-category="Villa">
+          <div class="card-img-wrap">
+            <span class="badge available">Available</span>
+            <span class="card-category">Luxury Villa</span>
+            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="Luxury Villa in Gurugram">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹4.5 Cr</div>
+              <span style="font-size:12px;color:#64748b;">Freehold</span>
+            </div>
+            <h3 class="card-prop-title">Luxury Villa</h3>
+            <p class="card-prop-loc">📍 Sector 48, Golf Course Ext Road, Gurugram</p>
+            <div class="card-specs-row">
+              <span>🛏️ 5 Beds</span>
+              <span>🚿 4 Baths</span>
+              <span>📐 4,200 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">RM</span>
+                <span>Rohan Mehta</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-1">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 2: Modern Apartment -->
+        <article class="landing-prop-card" data-category="Apartment">
+          <div class="card-img-wrap">
+            <span class="badge negotiation">Under Negotiation</span>
+            <span class="card-category">Apartment</span>
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Modern Apartment in Noida">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹85 Lakh</div>
+              <span style="font-size:12px;color:#64748b;">Ready to Move</span>
+            </div>
+            <h3 class="card-prop-title">Modern Apartment</h3>
+            <p class="card-prop-loc">📍 Sector 137, Expressway Corridor, Noida</p>
+            <div class="card-specs-row">
+              <span>🛏️ 3 Beds</span>
+              <span>🚿 2 Baths</span>
+              <span>📐 1,450 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">PS</span>
+                <span>Priya Sharma</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-2">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 3: Premium Penthouse -->
+        <article class="landing-prop-card" data-category="Penthouse">
+          <div class="card-img-wrap">
+            <span class="badge pending">Pending</span>
+            <span class="card-category">Penthouse</span>
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Premium Penthouse in Pune">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹3.8 Cr</div>
+              <span style="font-size:12px;color:#64748b;">Duplex Sky Deck</span>
+            </div>
+            <h3 class="card-prop-title">Premium Penthouse</h3>
+            <p class="card-prop-loc">📍 Koregaon Park Annexe, Pune</p>
+            <div class="card-specs-row">
+              <span>🛏️ 4 Beds</span>
+              <span>🚿 4 Baths</span>
+              <span>📐 3,600 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">RM</span>
+                <span>Rohan Mehta</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-3">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 4: Family House -->
+        <article class="landing-prop-card" data-category="House">
+          <div class="card-img-wrap">
+            <span class="badge sold">Sold</span>
+            <span class="card-category">Independent House</span>
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80" alt="Family Heritage House in Jaipur">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹1.6 Cr</div>
+              <span style="font-size:12px;color:#64748b;">Independent Plot</span>
+            </div>
+            <h3 class="card-prop-title">Family Heritage House</h3>
+            <p class="card-prop-loc">📍 C-Scheme, Central Park, Jaipur</p>
+            <div class="card-specs-row">
+              <span>🛏️ 4 Beds</span>
+              <span>🚿 3 Baths</span>
+              <span>📐 2,400 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">AV</span>
+                <span>Amit Verma</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-4">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 5: Commercial Corporate Office -->
+        <article class="landing-prop-card" data-category="Commercial">
+          <div class="card-img-wrap">
+            <span class="badge rented">Rented</span>
+            <span class="card-category">Commercial Space</span>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Commercial Office BKC Mumbai">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹1.2 Lakh <span style="font-size:14px;font-weight:normal;">/mo</span></div>
+              <span style="font-size:12px;color:#64748b;">Plug &amp; Play</span>
+            </div>
+            <h3 class="card-prop-title">Commercial Corporate Office</h3>
+            <p class="card-prop-loc">📍 Bandra Kurla Complex (BKC), Mumbai</p>
+            <div class="card-specs-row">
+              <span>🏢 45 Desks</span>
+              <span>🚿 4 Washrooms</span>
+              <span>📐 3,800 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">NK</span>
+                <span>Neha Kapoor</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-5">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property 6: Residential Plot -->
+        <article class="landing-prop-card" data-category="Plot">
+          <div class="card-img-wrap">
+            <span class="badge available">Available</span>
+            <span class="card-category">Freehold Land</span>
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Residential Plot Agra">
+          </div>
+          <div class="card-content">
+            <div class="card-price-row">
+              <div class="card-price">₹45 Lakh</div>
+              <span style="font-size:12px;color:#64748b;">RERA Approved</span>
+            </div>
+            <h3 class="card-prop-title">Residential Premium Plot</h3>
+            <p class="card-prop-loc">📍 Fatehabad Road Greenfield, Agra</p>
+            <div class="card-specs-row">
+              <span>🏡 G+3 Permitted</span>
+              <span>🚗 40ft Road</span>
+              <span>📐 2,000 sq ft</span>
+            </div>
+            <div class="card-footer-action">
+              <div class="card-agent-mini">
+                <span class="card-agent-avatar">AV</span>
+                <span>Amit Verma</span>
+              </div>
+              <button type="button" class="btn-view-property" data-property-id="prop-6">
+                <span>👁️</span> View Property
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Features Section -->
+  <section class="landing-section features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Trust &amp; Transparency</span>
+        <h2 class="section-title">Why Thousands Choose EstateHub</h2>
+        <p class="section-subtitle">
+          We combine cutting-edge property management technology with licensed local market experts to guarantee stress-free real estate transactions.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">🛡️</div>
+          <h3>100% Verified Properties</h3>
+          <p>Every home, apartment, and commercial property undergoes physical inspection and complete title deed verification before being listed.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">👨‍💼</div>
+          <h3>Certified Local Agents</h3>
+          <p>Collaborate with dedicated neighborhood specialists who offer personalized negotiations, legal review, and honest advice.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">💳</div>
+          <h3>Zero Hidden Charges</h3>
+          <p>Transparent pricing from property inquiry to registry. Enjoy clear breakdown of maintenance, stamp duty, and payment schedules.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Instant Site Visit Booking</h3>
+          <p>Schedule in-person or virtual walkthroughs with single-click ease at times tailored around your busy schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="landing-section" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Seamless Journey</span>
+        <h2 class="section-title">How EstateHub Works</h2>
+        <p class="section-subtitle">
+          Your path to the ideal home or office space in three straightforward steps.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number-badge">1</div>
+          <h3>Discover &amp; Filter</h3>
+          <p>Search verified listings across prime cities using custom filters for budget, BHK configuration, area, and furnishing.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number-badge">2</div>
+          <h3>Click "View Property"</h3>
+          <p>Examine full architectural specs, photo galleries, society amenities, and directly request an agent callback or schedule a site visit.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number-badge">3</div>
+          <h3>Seal the Deal</h3>
+          <p>Finalize documentation and loan sanctions with guidance from our legal desk and receive your keys smoothly.</p>
+        </div>
+      </div>
+
+      <!-- Call-To-Action Banner -->
+      <div class="cta-banner">
+        <h2>Ready to Find Your Next Home?</h2>
+        <p>Join over 18,000+ satisfied buyers, tenants, and property owners today. Register in less than a minute.</p>
+        <div class="cta-actions">
+          <a href="html/register.html" class="cta-btn-white">Create Free Account</a>
+          <a href="html/properties.html" class="cta-btn-outline">Browse All Listings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="landing-section" id="testimonials" style="background:#f8fafc;">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Client Reviews</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">
+          Real feedback from individuals and companies who secured their properties through EstateHub.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"Finding a luxury villa in Gurugram was overwhelming until I used EstateHub. Clicking on 'View Property' gave me every single detail upfront — from carpet area to power backup. Closed the deal in 2 weeks!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div class="author-info">
+              <h4>Ananya Gupta</h4>
+              <span>Villa Owner, Gurugram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"The property details modal is exceptionally thorough. I booked a site visit right through the page, met agent Priya Sharma the next morning, and finalized our 3 BHK apartment in Noida without any hassle."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨</div>
+            <div class="author-info">
+              <h4>Vikram Singh</h4>
+              <span>Software Engineer, Noida</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"As an agency manager, managing property listings, customer visits, and inquiries on EstateHub is clean and lightning fast. The password policy and security features make it reliable for our whole team."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨‍💼</div>
+            <div class="author-info">
+              <h4>Rohan Mehta</h4>
+              <span>Senior Real Estate Consultant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Footer -->
+  <footer class="landing-footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-top-grid">
+        <div class="footer-brand">
+          <h3>🏠 EstateHub</h3>
+          <p>
+            India's modern real estate &amp; property management ecosystem. Empowering home seekers, tenants, and developers with verified properties and licensed guidance.
+          </p>
+          <p style="margin-top:12px;font-size:13px;color:#cbd5e1;">
+            📍 DLF Cyber City, Building 10, Tower B, Gurugram, India<br>
+            📞 +91 98765 43210 &bull; ✉️ support@estatehub.com
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#properties">Featured Villas</a></li>
+            <li><a href="#properties">Modern Apartments</a></li>
+            <li><a href="#properties">Commercial Spaces</a></li>
+            <li><a href="#properties">Residential Plots</a></li>
+            <li><a href="html/properties.html">All Properties</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html/login.html">Sign In</a></li>
+            <li><a href="html/register.html">Register New Account</a></li>
+            <li><a href="html/index.html">Management Dashboard</a></li>
+            <li><a href="html/agents.html">Meet Agents</a></li>
+            <li><a href="html/visits.html">Scheduled Visits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Trust</h4>
+          <ul>
+            <li><a href="#">RERA Compliance</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Security Standards</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 EstateHub | Real Estate Property Management Platform</div>
+        <div>Designed with HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts inside js/ folder -->
+  <script src="js/properties-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/property-modal.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

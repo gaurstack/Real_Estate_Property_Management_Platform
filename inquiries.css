@@ -1,0 +1,32 @@
+/* inquiries.css : inquiry summary cards */
+.summary-cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 16px; 
+    margin-bottom: 24px; 
+}
+.summary-card { 
+    background: var(--white); 
+    padding: 16px; 
+    border-radius: var(--radius); 
+    box-shadow: var(--shadow); 
+    text-align: center; 
+    border-top: 4px solid #7c3aed; 
+}
+.summary-card:nth-child(2) { 
+    border-top-color: #2563eb; 
+}
+.summary-card:nth-child(3) { 
+    border-top-color: #f59e0b; 
+}
+.summary-card:nth-child(4) { 
+    border-top-color: #64748b; 
+}
+.summary-card span { 
+    color: var(--muted); 
+    font-size: 14px; 
+}
+.summary-card strong { 
+    display: block; 
+    font-size: 26px; 
+}

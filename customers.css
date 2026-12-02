@@ -1,0 +1,5 @@
+/* customers.css : extra styles for the Customers page */
+.customer-id { 
+    font-weight: bold; 
+    color: var(--primary); 
+}
